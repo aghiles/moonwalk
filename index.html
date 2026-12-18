@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moon gravity walk cycle</title>
+<meta name="claude:search" content="Interactive 3D comparison of a human walk cycle on Earth and the same animation keys transposed to lower gravity. The top viewport plays the artists' Earth keys, the bottom plays the transposed keys on a lunar surface with hard sunlight, regolith and Earth in the sky. A gravity slider runs from Moon to Earth, an effort slider spans Moon-born to Earth-born push-off, and a timeline shows every key as a diamond with hip-height curves. Also called a lunar gait retimer or key animation gravity retarget.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header class="bar">
+  <div>
+    <h1>Moon gravity walk cycle</h1>
+    <p class="sub">Earth keys above. The same keys transposed to the chosen gravity below. Drag to orbit, scroll to zoom, space to pause.</p>
+  </div>
+  <div class="controls">
+    <div class="control">
+      <span>Gravity</span><output id="gravity-out">1.62 m/s²</output>
+      <input type="range" id="gravity" min="1.62" max="9.81" step="0.01" value="1.62" aria-label="Gravity in metres per second squared">
+    </div>
+    <div class="presets" role="group" aria-label="Gravity presets">
+      <button type="button" data-gravity="1.62">Moon</button>
+      <button type="button" data-gravity="3.71">Mars</button>
+      <button type="button" data-gravity="9.81">Earth</button>
+    </div>
+    <div class="control">
+      <span>Effort</span><output id="effort-out">50%</output>
+      <input type="range" id="effort" min="0" max="1" step="0.01" value="0.5" aria-label="Push-off effort, from Moon-born to Earth-born">
+      <span class="ends"><span>Moon-born</span><span>Earth-born</span></span>
+    </div>
+    <div class="control">
+      <span>Lean</span><output id="lean-out">8°</output>
+      <input type="range" id="lean" min="0" max="25" step="1" value="8" aria-label="Maximum forward lean at zero gravity">
+    </div>
+    <label class="control"><span>Playback</span>
+      <select id="rate" aria-label="Playback rate"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option><option value="0.1">0.1×</option></select>
+    </label>
+    <button type="button" id="play">Pause</button>
+    <div class="toggles">
+      <label><input type="checkbox" id="mesh" checked> Mesh</label>
+      <label><input type="checkbox" id="skeleton" checked> Skeleton</label>
+      <label><input type="checkbox" id="ghosts" checked> Key ghosts</label>
+    </div>
+  </div>
+</header>
+<main class="stage">
+  <canvas id="view"></canvas>
+  <div class="divider"></div>
+  <div class="hud hud-earth"><span class="eyebrow">Earth · 9.81 m/s²</span><span class="stats" id="earth-stats"></span></div>
+  <div class="hud hud-moon"><span class="eyebrow" id="moon-title">Moon · 1.62 m/s²</span><span class="stats" id="moon-stats"></span></div>
+  <div id="loading">Loading rig and keys…</div>
+</main>
+<footer>
+  <canvas id="timeline" aria-label="Timeline: hip height curves and keys for one transposed cycle. Drag to scrub."></canvas>
+  <p class="method"><b>Method.</b> r = g / 9.81. With Froude-number similarity the gait keeps its stride and hip arc while time stretches by 1/√r. Effort e scales the take-off velocity by r<sup>(1−e)/2</sup>, so cycle time ×(1/r)<sup>(1+e)/2</sup>, hip arc and stride ×(1/r)<sup>e</sup>, speed ×r<sup>(1−e)/2</sup>. Moon-born (e = 0) is pure similarity: slow, same bob. Earth-born (e = 1) keeps Earth push-off: the Apollo lope. Limb rotations are untouched; only key times, root height and torso lean change. Feet are not re-planted: above Moon-born effort the ground runs faster than the keyed stance, so the feet slide near the lows. <b>Source</b> three.js Soldier walk, 16 keys extracted at 5° / 1.5 cm.</p>
+</footer>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
